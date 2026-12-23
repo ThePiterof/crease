@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crease</title>
+<meta name="claude:search" content="Crease is a daily word puzzle on a strip of paper. You drag across letters to fold them away until the sentence says something else, such as terms and conditions becoming terms and cons. You can also hide a message in your own strip. White paper on red. Also known as a fold-in or hidden word game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fold a sentence until it says what it really means. Three strips a day, or hide a message in your own.">
+<meta property="og:title" content="Crease: fold it until it says what it means">
+<meta property="og:description" content="Three paper strips a day. Or write one, hide a message in the folds, and post it.">
+<meta property="og:image" content="https://thepiterof.github.io/crease/card.png">
+<meta property="og:url" content="https://thepiterof.github.io/crease/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d5402b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23d5402b'/><path d='M3 11h10v10H3zM19 11h10v10H19z' fill='%23fff'/><path d='M13 11l3 5v10l-3-5zM19 11l-3 5v10l3-5z' fill='%23d9cfc0'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Crease</h1><p id="day"></p></header>
+<main>
+  <p id="clue"></p>
+  <p id="count"></p>
+  <div id="stage"><div id="strip" role="application" aria-label="Paper strip"></div></div>
+  <p id="msg" role="status"></p>
+  <div id="tools"><button id="flat">Unfold all</button><button id="peek">Fold one for me</button></div>
+  <div id="won" hidden><button class="main" id="next">Next strip</button></div>
+  <section id="result" hidden>
+    <h2 id="headline"></h2>
+    <a class="main" id="post" target="_blank" rel="noopener">Post on X</a>
+    <button id="copy">Copy score</button>
+    <p id="wait"></p>
+  </section>
+  <form id="maker" hidden>
+    <label for="text">Write something innocent</label>
+    <input id="text" maxlength="26" autocomplete="off" spellcheck="false" placeholder="I WILL NOT TEXT MY EX">
+    <p class="how">Now fold the strip above until it says what you really mean.</p>
+    <label for="hint">Leave them a clue</label>
+    <input id="hint" maxlength="60" autocomplete="off" placeholder="Give it until Friday">
+    <a class="main" id="send" target="_blank" rel="noopener" aria-disabled="true">Post it on X</a>
+    <button type="button" id="copylink">Copy link</button>
+  </form>
+</main>
+<footer><button id="mode">Hide a message in your own strip</button></footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
